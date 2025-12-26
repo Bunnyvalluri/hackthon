@@ -1,0 +1,123 @@
+.special-prize-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: var(--bg-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(8px);
+  padding: 1rem;
+}
+
+.special-prize-modal-content {
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  background: rgba(10, 10, 15, 0.95);
+  border: 1px solid var(--accent-purple);
+  box-shadow: 0 0 40px rgba(188, 19, 254, 0.2);
+}
+
+.special-prize-modal-header {
+  padding: 2rem;
+  background: linear-gradient(to right, rgba(188, 19, 254, 0.1), transparent);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.special-prize-icon-large {
+  color: var(--accent-cyan);
+  filter: drop-shadow(0 0 10px var(--accent-cyan));
+}
+
+.special-prize-modal-header h2 {
+  font-size: 2rem;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+}
+
+.special-prize-modal-body {
+  padding: 2rem;
+}
+
+.special-prize-description {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.prize-detail-section {
+  margin-bottom: 2rem;
+}
+
+.prize-section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.prize-section-header .icon {
+  color: var(--accent-purple);
+}
+
+.prize-section-header h3 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.prize-detail-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.prize-detail-list li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.8rem;
+  color: #e0e0e0;
+}
+
+.prize-detail-list li::before {
+  content: '>';
+  position: absolute;
+  left: 0;
+  color: var(--accent-cyan);
+  font-weight: bold;
+}
+
+.prize-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent-green);
+  text-shadow: 0 0 10px rgba(10, 255, 0, 0.3);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: transparent;
+  color: var(--text-secondary);
+  border: none;
+  cursor: pointer;
+  z-index: 10;
+  transition: color 0.3s ease;
+}
+
+.modal-close-btn:hover {
+  color: var(--accent-cyan);
+}

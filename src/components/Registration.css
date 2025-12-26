@@ -1,0 +1,239 @@
+.registration-section {
+  padding: 6rem 0;
+}
+
+.registration-section .section-title {
+  margin-bottom: 1rem;
+}
+
+.registration-tagline {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.tagline-text {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+}
+
+.tagline-text .highlight {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.tagline-subtitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent-cyan);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+  .tagline-text {
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+  }
+
+  .tagline-subtitle {
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+  }
+}
+
+.registration-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .registration-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.reg-card {
+  text-align: center;
+  border: 2px solid var(--accent-purple);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(188, 19, 254, 0.2);
+  transition: all 0.3s ease;
+}
+
+.reg-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 50px rgba(188, 19, 254, 0.3);
+}
+
+.reg-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(188, 19, 254, 0.1) 0%, transparent 70%);
+  animation: rotate 10s linear infinite;
+  z-index: 0;
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.reg-card h3,
+.reg-card .price-tag,
+.reg-card .details-list,
+.reg-card a {
+  position: relative;
+  z-index: 1;
+}
+
+.reg-card h3 {
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.price-tag {
+  margin-bottom: 2rem;
+}
+
+.currency {
+  font-size: 2rem;
+  color: var(--accent-cyan);
+  vertical-align: top;
+}
+
+.amount {
+  font-size: 4rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.per {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.details-list {
+  margin-bottom: 2rem;
+  text-align: left;
+  display: inline-block;
+}
+
+.details-list li {
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+}
+
+.full-width {
+  width: 100%;
+  display: block;
+}
+
+.amenities-card {
+  border: 1px solid var(--accent-cyan);
+  position: relative;
+  overflow: hidden;
+}
+
+.amenities-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+}
+
+.amenities-card h3 {
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.amenities-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.amenities-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.check-icon {
+  color: var(--accent-green);
+  flex-shrink: 0;
+}
+
+.facilities-row {
+  display: flex;
+  gap: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--card-border);
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+
+.facility-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--text-primary);
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.facility-item:hover {
+  transform: translateY(-3px);
+}
+
+.facility-item svg {
+  width: 40px;
+  height: 40px;
+  padding: 10px;
+  background: linear-gradient(135deg, rgba(0, 243, 255, 0.1), rgba(188, 19, 254, 0.1));
+  border-radius: 12px;
+  color: var(--accent-cyan);
+  border: 1px solid rgba(0, 243, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.facility-item:hover svg {
+  background: linear-gradient(135deg, rgba(0, 243, 255, 0.2), rgba(188, 19, 254, 0.2));
+  border-color: var(--accent-cyan);
+  transform: scale(1.1);
+}
+
+[data-theme='light'] .facility-item svg {
+  background: linear-gradient(135deg, rgba(0, 243, 255, 0.05), rgba(188, 19, 254, 0.05));
+  border-color: rgba(0, 243, 255, 0.2);
+}

@@ -1,0 +1,117 @@
+.sponsors-section {
+  padding: 6rem 0;
+  /* Use secondary background to create distinction from white page in light mode */
+  background: var(--bg-secondary);
+  overflow: hidden;
+  position: relative;
+}
+
+.sponsors-subtitle {
+  text-align: center;
+  color: var(--text-secondary);
+  margin-bottom: 4rem;
+  font-size: 1.2rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.marquee {
+  position: relative;
+  width: 100vw;
+  max-width: 100%;
+  height: 140px;
+  overflow-x: hidden;
+  mask-image: linear-gradient(to right,
+      transparent,
+      black 10%,
+      black 90%,
+      transparent);
+  -webkit-mask-image: linear-gradient(to right,
+      transparent,
+      black 10%,
+      black 90%,
+      transparent);
+}
+
+.marquee-content {
+  display: flex;
+  gap: 3rem;
+  width: max-content;
+  animation: scroll 35s linear infinite;
+  align-items: center;
+}
+
+.marquee-content:hover {
+  animation-play-state: paused;
+}
+
+.sponsor-card {
+  width: 220px;
+  height: 100px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  filter: grayscale(100%) opacity(0.6);
+  opacity: 0.6;
+}
+
+/* Light mode specific overrides for better visibility */
+[data-theme='light'] .sponsor-card {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.15);
+  filter: grayscale(0%);
+  /* Show distinct colors by default in light mode */
+  opacity: 1;
+  /* Full opacity */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.sponsor-card:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+  transform: scale(1.05);
+}
+
+[data-theme='light'] .sponsor-card:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  border-color: var(--accent-cyan);
+}
+
+.sponsor-card img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 768px) {
+  .sponsors-section {
+    padding: 4rem 0;
+  }
+
+  .marquee-content {
+    gap: 2rem;
+  }
+
+  .sponsor-card {
+    width: 150px;
+    height: 80px;
+  }
+}
